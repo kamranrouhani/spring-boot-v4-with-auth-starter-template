@@ -82,6 +82,20 @@
         </module>
         <module name="MethodLength"/>
         <module name="ParameterNumber"/>
+
+        <!-- File filters to ignore test files for documentation requirements -->
+        <module name="SuppressionCommentFilter">
+            <property name="offCommentFormat" value="CHECKSTYLE.OFF\: ([\w\|]+)"/>
+            <property name="onCommentFormat" value="CHECKSTYLE.ON\: ([\w\|]+)"/>
+            <property name="checkFormat" value="$1"/>
+        </module>
+
+        <!-- Suppress Javadoc checks for test files -->
+        <module name="SuppressWithNearbyCommentFilter">
+            <property name="commentFormat" value="CHECKSTYLE.SUPPRESS\: ([\w\|]+)"/>
+            <property name="checkFormat" value="$1"/>
+            <property name="influenceFormat" value="1"/>
+        </module>
     </module>
 
     <!-- File-level checks (must be at Checker level) -->
@@ -90,17 +104,4 @@
         <property name="ignorePattern" value="^package.*|^import.*|^ *\* .*"/>
     </module>
 
-    <!-- File filters to ignore test files for documentation requirements -->
-    <module name="SuppressionCommentFilter">
-        <property name="offCommentFormat" value="CHECKSTYLE.OFF\: ([\w\|]+)"/>
-        <property name="onCommentFormat" value="CHECKSTYLE.ON\: ([\w\|]+)"/>
-        <property name="checkFormat" value="$1"/>
-    </module>
-
-    <!-- Suppress Javadoc checks for test files -->
-    <module name="SuppressWithNearbyCommentFilter">
-        <property name="commentFormat" value="CHECKSTYLE.SUPPRESS\: ([\w\|]+)"/>
-        <property name="checkFormat" value="$1"/>
-        <property name="influenceFormat" value="1"/>
-    </module>
 </module>
