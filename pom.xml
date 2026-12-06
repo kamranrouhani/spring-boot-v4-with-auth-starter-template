@@ -239,7 +239,7 @@
 						</goals>
 						<configuration>
 							<!-- Spring Boot checkstyle configuration - practical and well-tested -->
-							<configLocation>https://raw.githubusercontent.com/spring-projects/spring-boot/main/src/checkstyle/checkstyle.xml</configLocation>
+							<configLocation>config/checkstyle/checkstyle.xml</configLocation>
 							<suppressionsLocation>config/checkstyle/suppressions.xml</suppressionsLocation>
 							<failOnViolation>${checkstyle.fail}</failOnViolation>
 						</configuration>
